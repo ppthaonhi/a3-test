@@ -1,0 +1,95 @@
+/* The selected tuning doubles as a shortcut to the library. */
+#tune-top .tune-list { justify-content:center; }
+#tune-top .tune-list #current-tuning {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  padding:.48rem .95rem;
+  min-height:36px;
+  max-width:100%;
+  color:var(--stage-c);
+  background:var(--aqua);
+  border:0;
+  border-radius:2rem;
+  font-size:.8rem;
+  white-space:nowrap;
+}
+#tune-top .tune-list #current-tuning:hover { background:var(--aqua-hover); }
+#current-tuning span { font-weight:500; }
+#tune-top #current-tuning small {
+  color:inherit;
+  border-left:1px solid #2a4b7c55;
+  padding-left:.65rem;
+  font-size:.78rem;
+  font-weight:600;
+}
+#current-tuning i {
+  width:.4rem;
+  height:.4rem;
+  margin:-.2rem .15rem 0 .1rem;
+  border:solid currentColor;
+  border-width:0 1.7px 1.7px 0;
+  transform:rotate(45deg);
+}
+#tuner-string-options { flex-wrap:nowrap; }
+#tuner-string-options button { min-width:2.5rem; font-variant-numeric:tabular-nums; }
+#preset-panel:has(#tuning-presets:not([hidden])) { width:min(27rem,100vw - 2rem); }
+#tuning-info:not([hidden]) {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:5px;
+  color:var(--ocean);
+  padding:.7rem .9rem 0;
+  font-size:.82rem;
+}
+#tuning-info span { color:var(--subtle); font-size:.78rem; }
+#tuning-presets button { min-width:0; padding:.6rem .7rem; gap:.27rem; }
+#tuning-presets button small {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.18em .4em;
+  font-weight:550;
+}
+#tuning-presets small.paired { display:grid; grid-template-columns:repeat(3,1fr); }
+#tuning-presets small > span { white-space:nowrap; }
+#tuning-presets sub { font-size:.79em; line-height:1; }
+#tuning-presets button:focus-visible,#current-tuning:focus-visible { outline:2px solid var(--ocean); outline-offset:2px; }
+#tune-check[data-strings="12"] .tc-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#tune-check[data-strings="7"] .tc-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#tune-check:is([data-strings="7"],[data-strings="12"]) .tc-item { justify-content:center; gap:.25rem; padding-inline:.1rem; }
+#tune-check:is([data-strings="7"],[data-strings="12"]) .tc-item sub { margin-left:-.15rem; }
+@media (min-width:900px) and (max-height:825px) {
+  #tuner.panel:has(#tune-check[data-strings="12"]) { padding-block:10px; }
+  #tune-check[data-strings="12"], #tune-check[data-strings="12"] .tc-list { gap:.22rem; }
+}
+@media (max-width:600px), (max-height:825px) {
+  #tune-check:is([data-strings="7"],[data-strings="12"]) .tc-item { min-height:32px; font-size:.79rem; }
+  #tune-check:is([data-strings="7"],[data-strings="12"]) .tc-item i { width:13px; height:13px; border-width:1px; font-size:10px; }
+  #tune-check:is([data-strings="7"],[data-strings="12"]) .tc-item b { font-size:.83rem; }
+  #tune-top .tune-list #current-tuning { padding:.35rem .66rem; gap:.35rem; min-height:31px; }
+}
+@media (max-width:450px), (orientation:landscape) and (max-height:520px) {
+  #tune-top #current-tuning small { display:none; }
+  #preset-panel:has(#tuning-presets:not([hidden])) { width:min(25rem,100vw - 24px); }
+  #tuning-presets button { padding:.48rem; }
+  #tuning-presets button small { font-size:11px; gap:.2em .25em; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #tune-top .tune-list #current-tuning { font-size:12px; }
+  #tune-top #current-tuning b { font-size:12px; overflow:hidden; text-overflow:ellipsis; }
+  #tune-top .tune-list { justify-content:safe center; }
+  #preset-panel:has(#tuning-presets:not([hidden])) { max-width:calc(100vw - 212px); }
+  #tune-check[data-strings="12"] .tc-list { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #tune-check[data-strings="7"] .tc-list { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  #tune-check .tc-item { min-width:0; }
+}
+@media (max-width:355px) {
+  #tuning-presets button { padding:.4rem; }
+  #tuning-presets small.paired { grid-template-columns:repeat(2,1fr); }
+  #tuning-info:not([hidden]) { padding:.6rem .6rem 0; font-size:.75rem; }
+  #tuning-info span { font-size:.7rem; }
+  #tune-check:is([data-strings="7"],[data-strings="12"]) .tc-item { gap:2px; }
+}

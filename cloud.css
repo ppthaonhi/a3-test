@@ -1,0 +1,113 @@
+:root {
+  --cloud-dancer:#f0eee9;
+  --cloud:var(--cloud-dancer);
+  --galaxy-blue:#2a4b7c;
+  /* Mix each surface directly from the original swatch. */
+  --palette-white:25%;
+  --aqua-splash:#85ced1;
+  --moonlite-mauve-base:#d390ae;
+  --cosmic-sky-base:#abacc4;
+  --mocha-mousse-base:#a47864;
+  --mocha-mousse:color-mix(in srgb,var(--mocha-mousse-base),white 15%);
+  --aqua:color-mix(in srgb,var(--aqua-splash),white var(--palette-white));
+  --aqua-panel:color-mix(in srgb,var(--aqua-splash) 34%,white 66%);
+  --moonlite-mauve:color-mix(in srgb,var(--moonlite-mauve-base) 90%,white 10%);
+  --cosmic-sky:color-mix(in srgb,var(--cosmic-sky-base),white var(--palette-white));
+  --cosmic-panel:color-mix(in srgb,white 55%,var(--cosmic-sky));
+  --aqua-hover:color-mix(in srgb,var(--aqua-splash),var(--aqua));
+  --mauve-light:color-mix(in srgb,var(--moonlite-mauve-base) 34%,white);
+  --mauve-deep:#713556;
+  background:var(--cloud);
+}
+html:fullscreen::backdrop { background:var(--cloud,#f0eee9); }
+body[data-sky=cloud] {
+  background:var(--cloud);
+  --ocean:var(--galaxy-blue);
+  --stage-a:#245c77;
+  --stage-b:#163b5a;
+  /* Darker Galaxy Blue for small labels on Mauve and Cosmic Sky. */
+  --stage-c:color-mix(in srgb,var(--galaxy-blue) 76%,black);
+  --stage-hi:var(--moonlite-mauve);
+  --foam:#fffc;
+  --rim:color-mix(in srgb,var(--galaxy-blue) 22%,transparent);
+}
+body[data-sky=cloud] :is(.topbar,.brand,.greeting-corner,.tool-head h1,#greeting-random) {
+  color:var(--ocean); text-shadow:none;
+}
+body[data-sky=cloud] .brand-sheep { width:1.32em; height:1.32em; margin-block:-.16em; filter:drop-shadow(0 1px 1px #11284c24); }
+body[data-sky=cloud] :is(#greeting-name-form,.tool-head .tool-actions :is(button,summary)) {
+  background:var(--foam); color:var(--ocean); border-color:var(--rim); box-shadow:0 1px 4px #0d315415;
+}
+body[data-sky=cloud] :is(#greeting-name-form:hover,#greeting-name-form:focus-within,.tool-head .tool-actions :is(button,summary):hover) {
+  background:var(--cloud); border-color:#62839c;
+}
+body[data-sky=cloud] :is(#tempo,#speed),
+body[data-sky=cloud] :is(#tempo,#speed) :is(.readout,.readout label,.tempo-options h2,.accent-heading h2) {
+  color:var(--ocean); text-shadow:none;
+}
+body[data-sky=cloud] :is(#tempo,#speed) .readout input {
+  color:var(--ocean); background:#ffffffa8; box-shadow:inset 0 0 0 1px #1438591f;
+  text-shadow:none;
+}
+body[data-sky=cloud] :is(#tempo,#speed) :is(.readout,.tempo-adjust,.tempo-options,.beats,.accent-heading) button:not([aria-pressed=true]),
+body[data-sky=cloud] :is(#tempo,#speed) .actions button:not(.primary),
+body[data-sky=cloud] #speed-quick :is(input,select) {
+  color:var(--ocean); background:var(--foam); border-color:var(--rim); box-shadow:0 2px 5px #254c7012;
+}
+body[data-sky=cloud] #speed-quick :is(input,select) { -webkit-text-fill-color:var(--ocean); }
+body[data-sky=cloud] #speed-quick option { color:var(--ocean); background:var(--cloud); }
+body[data-sky=cloud] :is(#tempo,#speed) .accent-heading .accent-reset:disabled {
+  background:transparent; box-shadow:none; border-color:transparent; opacity:.86;
+}
+body[data-sky=cloud] :is(#tempo,#speed) :is(.tempo-options,.tempo-speed,.beats) button:not([aria-pressed=true]):enabled:hover { background:#fff; border-color:#728fa5; }
+body[data-sky=cloud] :is(#tempo,#speed) .actions :is(#play,#speed-play):not(.is-playing) {
+  color:var(--stage-c); background:var(--stage-hi); border-color:var(--stage-hi); box-shadow:0 3px 12px #71355620;
+}
+body[data-sky=cloud] :is(#tempo,#speed) .beats .beat[aria-pressed=true] { opacity:1; }
+body[data-sky=cloud] #speed #speed-hold[aria-pressed=true] { color:var(--ocean); background:var(--mauve-light); }
+body[data-sky=cloud] #speed .speed-chart {
+  color:var(--stage-c);
+  background:var(--cosmic-panel);
+  box-shadow:0 6px 24px #2a4b7c16; border-color:var(--rim);
+}
+body[data-sky=cloud] #speed .speed-chart :focus-visible { outline-color:var(--stage-c); }
+body[data-sky=cloud] :is(#tempo,#speed) .tempo-adjust input { accent-color:var(--stage-hi); }
+/* Navigation and secondary actions. */
+body[data-sky=cloud] #practice-actions > button,
+body[data-sky=cloud] .foot .dock :is(a[href],button):not([aria-current=page]),
+#chords .chip-row button:not([aria-pressed=true]), #chords .chord-tile.easy .chord-easy,
+#chords .flip-arrow:not(:hover), #chord-practice .drill-controls button[aria-pressed=false],
+#chord-practice .drill-level-options input:not(:checked) + span,
+:is(#chords,#chord-practice) .chord-preset-heading button,
+#chord-practice #drill-next, #tuner #reference, #tuner .mic-quick:not([open]) > summary.mq-btn,
+#tune-top .tune-list button:not([aria-checked=true]),
+#account #auth-form .primary, #tempo-tour-next {
+  background:var(--aqua); color:var(--ocean); border-color:var(--rim);
+}
+#tune-top .tune-list button[aria-checked] small, #preset-toggle.has-selection svg { color:inherit; }
+body[data-sky=cloud] #practice-actions > button:hover,
+body[data-sky=cloud] .foot .dock :is(a[href],button):not([aria-current=page]):hover { background:var(--aqua-hover); }
+body[data-sky=cloud] #practice-actions > button:is([aria-pressed=true],[aria-expanded=true]),
+#chord-practice .drill-level-options input:checked + span,
+#chord-practice .drill-controls button[aria-pressed=true], #tune-top .tune-list button[aria-checked=true],
+body[data-sky=cloud] .foot .dock #fullscreen[aria-pressed=true] {
+  background:var(--stage-hi); border-color:var(--stage-hi); color:var(--stage-c);
+}
+body[data-sky=cloud] #chord-practice .mode-card { background:#102747; }
+body[data-sky=cloud] #chord-practice .drill-controls { background:var(--stage-b); }
+body[data-sky=cloud] .mode-tool .mode-primary { background:var(--stage-hi); border-color:var(--stage-hi); color:var(--stage-c); }
+body[data-sky=cloud] #practice-actions > button,
+body[data-sky=cloud] .foot .dock :is(a[href],button) { box-shadow:0 2px 6px #1438591a; }
+body[data-sky=cloud] .dock .dock-sep { background:#1438594d; }
+@media (min-width:700px) {
+  body[data-sky=cloud] .dock a[data-page=learn] small { color:inherit; }
+}
+body[data-sky=cloud] #fullscreen small { left:auto; right:0; transform:none; }
+
+/* Shared tool guides. */
+:root:not([data-theme=dark]) #tempo-tour {
+  background:var(--aqua-panel); color:var(--ocean); border-color:var(--rim);
+}
+:root:not([data-theme=dark]) :is(#tempo-tour-close, #tempo-tour-prev) {
+  background:var(--foam); color:var(--ocean); border-color:var(--rim);
+}

@@ -1,0 +1,91 @@
+#learn #learn-root .sl-reading {
+  display:grid;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  gap:.45rem;
+  background:var(--sl-card);
+  padding:.7rem;
+  border:1px solid var(--sl-edge);
+  border-radius:1rem;
+  width:min(100%,26rem);
+  justify-self:center;
+}
+#learn #learn-root .sl-score-head {
+  display:flex;
+  gap:.45rem;
+  align-items:center;
+}
+#learn #learn-root .sl-score-head strong { margin-right:auto; text-align:left; }
+#learn #learn-root .sl-score-head small { flex:none; }
+#learn #learn-root .sl-score-head button {
+  width:2rem; min-height:2rem; padding:0; flex:none;
+  font-size:1.35rem; line-height:1; border-radius:50%;
+}
+#learn .sl-score-scroll { overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--sl-edge) transparent; }
+#learn .sl-score-scroll svg { width:100%; margin:auto; display:block; fill:currentColor; font-weight:650; }
+#learn .sl-score-beat[role=button] { cursor:pointer; touch-action:manipulation; }
+#learn .sl-score-beat[role=button]:focus-visible { outline:none; }
+#learn .sl-beat-hit { fill:transparent; }
+#learn .sl-tab-fret { fill:var(--sl-surface); }
+#learn .sl-score-beat.active { color:var(--sl-accent); }
+#learn .sl-score-beat.active .sl-beat-hit { fill:var(--stage-hi); fill-opacity:.22; }
+#learn .sl-score-beat.active .sl-tab-fret { fill:var(--sl-tint); }
+#learn .sl-score-beat[role=button]:is(:focus-visible,:hover) .sl-beat-hit {
+  stroke:var(--sl-ok); stroke-width:1.7;
+}
+#learn #learn-root .sl-score-cue { color:var(--sl-accent); }
+#learn #learn-root .sl-reading-live { padding:.3rem .55rem; gap:.12rem; }
+#learn #learn-root .sl-reading-live .sl-score-scroll { scrollbar-width:none; }
+
+/* Keep both staves and the bar controls in view on shorter screens. */
+@container lesson (min-width:690px) {
+  #learn #learn-root .sl-reading { gap:.35rem; padding:.65rem .8rem; }
+  #learn .sl-score-scroll svg { max-height:clamp(10rem,100cqh - 13.25rem,16rem); }
+  #learn #learn-root .sl-reading-live {
+    grid-template-columns:minmax(0,1fr) minmax(0,52%) minmax(0,1fr);
+    align-items:center;
+  }
+  #learn #learn-root .sl-reading-live .sl-score-head { flex-direction:column; gap:.18rem; }
+  #learn #learn-root .sl-reading-live .sl-score-head strong { margin:auto; text-align:center; }
+  #learn .sl-reading-live .sl-score-scroll svg { max-height:clamp(9rem,100cqh - 19.5rem,15rem); }
+  #learn .sl-panel:has(.sl-pads) .sl-reading-live .sl-score-scroll svg {
+    max-height:clamp(8rem,100cqh - 21rem,14rem);
+  }
+  @media (max-height:820px) {
+    #learn #learn-root .sl-reading { gap:.2rem; padding:.42rem .6rem; }
+  }
+}
+@container lesson (690px <= width <= 1030px) {
+  #learn #learn-root .sl-reading { padding-inline:.45rem; }
+  #learn .sl-score-scroll svg { max-height:clamp(10rem,100cqh - 16rem,16rem); }
+}
+@container lesson (max-width:530px) or (690px <= width <= 1030px) {
+  #learn #learn-root .sl-score-head { flex-wrap:wrap; justify-content:center; }
+  #learn #learn-root .sl-score-head:has(button) strong { flex-basis:100%; text-align:center; }
+}
+@container lesson (max-width:530px) {
+  #learn #learn-root .sl-reading { padding:.48rem; gap:.38rem; }
+  #learn #learn-root .sl-reading-live { padding:.32rem; gap:.1rem; }
+  #learn .sl-reading-live .sl-score-scroll svg { max-height:clamp(10.5rem,25svh,17rem); }
+  #learn .sl-panel:has(.sl-pads) .sl-reading-live .sl-score-scroll svg { max-height:clamp(8.5rem,21svh,14rem); }
+}
+
+/* Keep the music on the lesson's center line, flanked by navigation and playing hints. */
+@container lesson (min-width:748px) {
+  #learn #learn-root[data-screen=intro] .sl-reading {
+    width:100%; grid-template-columns:minmax(0,1fr) minmax(0,40%) minmax(0,1fr);
+    column-gap:.85rem; align-items:center;
+  }
+  #learn #learn-root[data-screen=intro] .sl-score-head {
+    grid-area:1/1/3/2; flex-wrap:wrap; justify-content:center;
+  }
+  #learn #learn-root[data-screen=intro] .sl-score-head strong { flex-basis:100%; text-align:center; }
+  #learn #learn-root[data-screen=intro] .sl-score-scroll { grid-area:1/2/3/3; }
+  #learn #learn-root[data-screen=intro] .sl-score-scroll svg { max-height:clamp(9rem,100cqh - 18.5rem,15rem); }
+  #learn #learn-root[data-screen=intro] .sl-score-cue { grid-area:1/3; align-self:end; }
+  #learn #learn-root[data-screen=intro] .sl-reading > small { grid-area:2/3; align-self:start; }
+  @media (max-height:950px) {
+    #learn #learn-root[data-screen=intro] .sl-reading { padding-block:.2rem; }
+    #learn #learn-root[data-screen=intro] .sl-score-scroll svg { max-height:clamp(8rem,100cqh - 19.5rem,15rem); }
+  }
+}

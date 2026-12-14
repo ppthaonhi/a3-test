@@ -1,0 +1,26 @@
+.chord-preset-view .chord-tile[aria-current=step] {
+  outline:3px solid var(--stage-hi);
+  outline-offset:-3px;
+}
+.chord-preset-heading:has(.sheet-chord-pages) {
+  flex-wrap:wrap;
+  gap:.35rem .55rem;
+}
+.sheet-chord-pages {
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  font-size:.875rem;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+:is(#chords,#chord-practice) .sheet-chord-pages button {
+  width:30px;
+  padding:0;
+  font-size:1.3rem;
+  line-height:1;
+}
+#chord-practice .drill-controls:has(.sheet-chord-pages) { container-type:inline-size; }
+@container (max-width:310px) {
+  #drill-preset .sheet-chord-pages { order:1; flex:1 0 100%; justify-content:center; }
+}

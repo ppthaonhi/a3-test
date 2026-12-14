@@ -1,0 +1,93 @@
+/* The two preview cards show the actual palettes in both modes. */
+:root {
+  --night-bg:#10192b;
+  --night-panel:#192941;
+  --night-raised:#223651;
+  --night-edge:#405570;
+  --night-text:#eef3fa;
+  --night-muted:#b7c7da;
+  --night-aqua:#97dadd;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --cloud:var(--night-bg);
+  --aqua-panel:var(--night-bg);
+  --cosmic-sky:#272c46;
+  --cosmic-panel:var(--cosmic-sky);
+  color:var(--night-text);
+}
+:root[data-theme=dark] body[data-sky=cloud] {
+  --ocean:var(--night-text);
+  --stage-c:#162237;
+  --foam:var(--night-panel);
+  --rim:var(--night-edge);
+  --mauve-light:#4a354e;
+  color:var(--night-text);
+}
+:root[data-theme=dark] :is(.foot .dock,#practice-actions) {
+  --aqua:#1c374c;
+  --aqua-hover:#284963;
+}
+:root[data-theme=dark] body[data-sky=cloud] #practice-actions > button:not([aria-pressed=true],[aria-expanded=true]),
+:root[data-theme=dark] body[data-sky=cloud] .foot .dock :is(a[href],button):not([aria-current=page],[aria-pressed=true]) {
+  color:var(--night-aqua);
+}
+:root[data-theme=dark] body[data-sky=cloud] .dock .dock-sep { background:var(--night-edge); }
+:root[data-theme=dark] :is(.dock a,.dock button,.tool-head button,#account input,#account button):focus-visible {
+  outline:2px solid var(--night-aqua); outline-offset:3px;
+}
+:root[data-theme=dark] body[data-sky=cloud] :is(#tempo,#speed) .readout input {
+  background:var(--night-panel); box-shadow:inset 0 0 0 1px #a5c5ed26;
+}
+:root[data-theme=dark] body[data-sky=cloud] :is(#tempo,#speed) :is(.tempo-options,.tempo-speed,.beats) button:not([aria-pressed=true]):enabled:hover {
+  background:var(--night-raised); border-color:var(--night-aqua);
+}
+
+/* The chart canvas uses its own computed colors for the plan, target and recording. */
+:root[data-theme=dark] body[data-sky=cloud] #speed .speed-chart {
+  --galaxy-blue:var(--night-aqua);
+  --mauve-deep:#ffb3d4;
+  --rim:#505875;
+  color:var(--night-text);
+}
+:root[data-theme=dark] #speed :is(#speed-state[data-state=record],#speed-score.record) { color:var(--mauve-deep); }
+:root[data-theme=dark] #speed #speed-more { background:var(--night-bg); }
+
+/* A blue-green sidebar separates navigation from the active settings pane. */
+:root[data-theme=dark] :is(#settings,.studio-pop,.practice-camera) {
+  color-scheme:dark;
+  --aqua:#193448;
+  --aqua-hover:#294b62;
+  --surface:var(--night-panel);
+  --subtle:var(--night-muted);
+  --tint:#2e5067;
+  --field:#112037;
+  --edge:#354b65;
+  --teal:var(--night-aqua);
+}
+:root[data-theme=dark] #settings .set-scrim, :root[data-theme=dark] .studio-pop::backdrop { background:#050b188f; }
+:root[data-theme=dark] .studio-pop .studio-close,
+:root[data-theme=dark] #settings :is(.set-close,.set-menu button:not([aria-current])):hover { background:#ffffff12; }
+:root[data-theme=dark] #settings .set-menu button[aria-current],
+:root[data-theme=dark] #settings :is(#shortcut-intro,#shortcut-list) kbd { color:var(--night-aqua); }
+:root[data-theme=dark] #settings .set-account :is(.join-account,.sign-out):is(:hover,:focus-visible) {
+  color:var(--night-aqua); filter:none;
+}
+:root[data-theme=dark] #settings .studio-metrics > div { background:color-mix(in srgb,var(--tone) 15%,var(--night-panel)); }
+:root[data-theme=dark] #settings .speed-best span { color:var(--night-aqua); }
+
+/* Standalone sign-in and interactive guides. */
+:root[data-theme=dark] body[data-sky] #account.center.panel,
+:root[data-theme=dark] #tempo-tour {
+  background:var(--night-panel); border-color:var(--night-edge); color:var(--night-text); box-shadow:0 12px 40px #060d1c55;
+}
+:root[data-theme=dark] #account :is(h1,h2) { color:var(--night-text); }
+:root[data-theme=dark] #account :is(p,label,#auth-note) { color:var(--night-muted); }
+:root[data-theme=dark] #account :is(input,button:not(.primary)),
+:root[data-theme=dark] :is(#tempo-tour-close,#tempo-tour-prev) {
+  color:var(--night-text); background:var(--night-raised); border-color:var(--night-edge);
+}
+:root[data-theme=dark] #account #auth-form .primary,
+:root[data-theme=dark] #tempo-tour-next {
+  color:var(--stage-c); background:var(--night-aqua); border-color:var(--night-aqua);
+}

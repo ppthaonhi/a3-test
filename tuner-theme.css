@@ -1,0 +1,144 @@
+/* Tuner shares the tempo chart surface. Mauve marks the current selection,
+   teal marks a string that has reached its pitch. */
+#tuner.panel {
+  --tune-card:var(--foam);
+  --tune-sheet:#fbfdfd;
+  --tune-label:var(--stage-c);
+  --tune-edge:#4b6584;
+  --tune-good:#095055;
+  --tune-alert:var(--mauve-deep);
+  --tune-grid:color-mix(in srgb,var(--ocean) 4%,transparent);
+  color:var(--ocean);
+  background:var(--cosmic-panel);
+  border-color:var(--rim);
+  transition:none;
+}
+:root[data-theme=dark] #tuner.panel {
+  --tune-card:var(--night-bg);
+  --tune-sheet:var(--night-raised);
+  --tune-label:var(--night-muted);
+  --tune-edge:#8ea7c4;
+  --tune-good:var(--night-aqua);
+  --tune-alert:#ffb3d4;
+  --aqua:#1c374c;
+  --aqua-hover:#284963;
+}
+#tuner :focus-visible { outline:2px solid var(--tune-good); outline-offset:2px; }
+#tuner :is(.outline-note,.tune-turn,.precision-fields label,#precision-reading),
+#tuner-help .tune-more { color:var(--ocean); }
+
+/* Instrument selector and switches. */
+#tune-top .tune-row .tune-pills {
+  background:var(--tune-card); border-color:var(--rim);
+}
+#tune-top .pill-box .pill-ind { background:var(--stage-hi); box-shadow:none; }
+#tune-top .tune-pills button { color:var(--ocean); }
+#tune-top .tune-pills button[aria-checked=true] { color:var(--stage-c); background:var(--stage-hi); }
+#tune-top .tune-pills button:not([aria-checked=true]):hover {
+  background:var(--aqua); color:var(--ocean);
+}
+#tuner #tune-top #current-tuning {
+  color:var(--ocean); box-shadow:inset 0 0 0 1px var(--rim);
+}
+#tuner #current-tuning small { border-color:var(--rim); }
+#tuner .tune-row .tune-auto, #tuner-help .tune-more > summary.tune-warn-btn {
+  background:var(--tune-card)!important; color:var(--ocean)!important; border-color:var(--rim)!important;
+}
+#tuner .tune-row .tune-auto:hover, #tuner-help .tune-more > summary.tune-warn-btn:hover {
+  border-color:var(--tune-edge)!important;
+}
+#tuner-help .tune-warn-btn path:first-child { fill:var(--tune-alert); stroke:var(--tune-alert); }
+#tuner-help .tune-warn-btn path + path { stroke:var(--tune-sheet); }
+#tuner-help .tune-warn-btn circle { fill:var(--tune-sheet); }
+#tune-top .tune-auto i { background:var(--tune-edge)!important; box-shadow:none; }
+#tune-top .tune-auto[aria-checked=true] i { background:var(--stage-hi)!important; box-shadow:none; }
+#tune-top .tune-auto[aria-checked=true] i::after { background:var(--stage-c)!important; }
+
+/* Checklist and headstock. Leave the wood and hardware intact. */
+#tune-check .tc-count { background:var(--aqua); color:var(--ocean); }
+#tune-check .tc-hint, #tune-check .tc-item .tc-n,
+#tuner #hs-row .hs-inst .hs-number { color:var(--tune-label); }
+#tune-check .tc-item, #tuner #hs-row .svg-peg {
+  background:var(--tune-card); color:var(--ocean); border-color:var(--rim);
+}
+#tune-check .tc-item i { border-color:var(--tune-edge); }
+#tune-check .tc-item.on, #tuner #hs-row .svg-peg.tuned {
+  background:var(--aqua); color:var(--ocean); border-color:var(--tune-good);
+}
+#tune-check .tc-item.on .tc-n { color:inherit; }
+#tune-check .tc-item.on i, #tune-check .tc-count.all, #tuner #hs-row .svg-peg.tuned::before {
+  color:var(--tune-sheet); background:var(--tune-good); border-color:var(--tune-good);
+}
+#tune-check .tc-item.sel {
+  background:var(--mauve-light);
+  border-color:var(--tune-alert);
+}
+#tune-check .tc-item:hover { box-shadow:inset 0 0 0 1px var(--tune-edge); }
+#tuner .headstock {
+  background-image:linear-gradient(var(--tune-grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--tune-grid) 1px,transparent 1px);
+}
+#tuner .hs-svg { filter:drop-shadow(0 8px 12px #10274733); }
+#tuner #hs-row .svg-peg {
+  box-shadow:inset 0 0 0 1px var(--rim),0 2px 6px #14385914;
+}
+#tuner #hs-row .svg-peg:hover { box-shadow:inset 0 0 0 2px var(--tune-edge); }
+#tuner #hs-row .svg-peg[aria-pressed=true], #tuner .hs-bubble {
+  background:var(--stage-hi); color:var(--stage-c);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--stage-hi) 35%,transparent);
+}
+#tuner .hs-bubble::after { border-top-color:var(--stage-hi); }
+#tuner .hs-halo { stroke:var(--stage-hi); stroke-opacity:.45; }
+#tuner .hs-str.on { stroke:#fff; }
+
+/* Flat, sharp and in-tune feedback. */
+#tune-meter .tm-scale i { background:var(--tune-edge); }
+#tune-meter .tm-scale i.big { background:var(--ocean); }
+#tune-meter .tm-scale i.mid { background:var(--tune-good); box-shadow:none; }
+#tune-meter :is(.tm-flat,.tm-sharp) svg { stroke:var(--ocean); filter:none; }
+#tune-meter .tm-status { color:var(--tune-alert); }
+#tune-meter .tm-bubble, #tune-meter.far .tm-bubble {
+  color:var(--stage-c); background:var(--stage-hi); box-shadow:0 3px 10px #71355620;
+}
+#tune-meter .tm-bubble small { opacity:1; margin:0; }
+#tune-meter .tm-bubble :is(b,sub) { line-height:1.1; }
+/* Keep the live label and its status legible, even at the scale edges. */
+#tune-meter:not(.idle) .tm-bubble {
+  left:calc(12% + var(--x) * .76);
+  translate:calc(50% - var(--x));
+  transition:translate .18s ease-out,left .18s ease-out,background .2s,color .2s;
+  top:max(22px,50% - 30px)!important;
+  align-content:center;
+  grid-template-rows:auto auto;
+}
+#tune-meter.ok .tm-status { color:var(--tune-good); }
+#tune-meter.ok .tm-bubble {
+  background:var(--tune-good); color:var(--tune-sheet);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--tune-good) 18%,transparent);
+}
+#tuner #tune-meter.idle .tm-status { color:var(--tune-label); }
+#tuner #tune-meter.idle .tm-bubble { visibility:hidden; }
+#tuner .precision-controls, #tuner .precision-fields :is(select,input,option) {
+  background:var(--tune-card); color:var(--ocean); border-color:var(--rim); color-scheme:inherit;
+}
+
+/* Action row, tuning help and microphone test. */
+#tuner #microphone, #tuner .mic-quick[open] > summary.mq-btn,
+#tuner .mq-seg button[aria-checked=true] {
+  background:var(--stage-hi); color:var(--stage-c); border-color:var(--stage-hi); box-shadow:none;
+}
+#tuner #mic-status, #tuner-help .tune-warn { color:var(--tune-alert); }
+#tuner-help .tune-turn, #tuner-help .tune-sym, #tuner .mq-x, #tuner-help .tune-more-x,
+#tuner-help .tune-table span, #tuner-help .tune-pegs .set-seg button:not([aria-pressed=true]),
+#tuner .mq-seg button:not([aria-checked=true]) {
+  background:var(--tune-card); color:var(--ocean); border-color:var(--rim);
+}
+#tuner-help .tune-more[open], #tuner .mic-quick .mq-body {
+  color:var(--ocean); background:var(--aqua-panel); border-color:var(--rim);
+  box-shadow:0 5px 30px #10274735; accent-color:var(--tune-good);
+}
+#tuner-help .tune-table :is(small,i), #tuner .mq-row > span, #tuner .mq-state { color:var(--tune-label); }
+#tuner .mq-level .mic-bar { background:var(--rim); }
+#tuner .mq-level .mic-bar i { background:var(--stage-hi); }
+#tuner .mq-level .mic-bar i.ok { background:var(--tune-good); }
+#tuner .mq-more { background:var(--aqua); color:var(--ocean); border-color:var(--rim); }

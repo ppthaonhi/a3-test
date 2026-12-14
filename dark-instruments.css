@@ -1,0 +1,57 @@
+/* Instrument surfaces and secondary controls */
+:root[data-theme=dark] #chords.panel,
+:root[data-theme=dark] body #chord-practice .mode-card {
+  background:var(--night-panel);
+  color:var(--night-text);
+  border-color:var(--night-edge);
+}
+:root[data-theme=dark] body #chord-practice .drill-controls,
+:root[data-theme=dark] #tuner .precision-controls,
+:root[data-theme=dark] #chords :is(.chord-tile,.sb-dia),
+:root[data-theme=dark] #drill-diagram {
+  background:var(--night-raised);
+  color:var(--night-text);
+}
+:root[data-theme=dark] #chords .chord-tile { border-color:var(--night-edge); box-shadow:none; }
+:root[data-theme=dark] #chords .chord-tile.easy { border-color:var(--night-aqua); }
+:root[data-theme=dark] #chords .chord-tile-head b { color:var(--night-text); }
+:root[data-theme=dark] #chords .chord-tile-main:hover { background:#ffffff08; }
+:root[data-theme=dark] #chords .chord-easy,
+:root[data-theme=dark] #chord-practice .drill-instrument select,
+:root[data-theme=dark] #tuner .precision-fields :is(input,select) {
+  background:var(--night-bg);
+  border-color:var(--night-edge);
+  color:var(--night-text);
+}
+:root[data-theme=dark] #chords .chip-row button[aria-pressed=false],
+:root[data-theme=dark] #chords .flip-arrow:not(:hover),
+:root[data-theme=dark] :is(#chords,#chord-practice) .chord-preset-heading button,
+:root[data-theme=dark] #chord-practice .drill-controls button[aria-pressed=false],
+:root[data-theme=dark] #chord-practice .drill-level-options input:not(:checked) + span,
+:root[data-theme=dark] #chord-practice #drill-next,
+:root[data-theme=dark] #tuner #reference,
+:root[data-theme=dark] #tuner .mic-quick:not([open]) > summary.mq-btn,
+:root[data-theme=dark] #tune-top .tune-list button:not([aria-checked=true]) {
+  background:var(--night-bg);
+  border-color:var(--night-edge);
+  color:var(--night-aqua);
+}
+:root[data-theme=dark] #chords .sb-end { color:var(--night-muted); }
+:root[data-theme=dark] #chords .chord-tile-arp,
+:root[data-theme=dark] #chords .chord-tile.easy .chord-easy {
+  background:var(--night-aqua);
+  color:var(--stage-c);
+}
+
+/* One fretboard palette for guitar and bass in the library, songbook and drills. */
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord { color:var(--night-muted); }
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord line { stroke:currentColor; }
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord line[stroke="#b9a68b"] { stroke:#788fa9; }
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord :is(rect,text) { fill:currentColor; }
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord text[fill="#a0505e"] { fill:#ffa5b7; }
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord circle[fill=none] { stroke:var(--night-aqua); }
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord circle:not([fill=none]) {
+  fill:color-mix(in srgb,var(--c,var(--stage-hi)) 60%,white);
+  stroke:var(--night-panel);
+}
+:root[data-theme=dark] :is(#chords,#chord-practice) .duo-chord text[fill="#fff"] { fill:var(--night-bg); }

@@ -1,0 +1,327 @@
+/* The active tool's header gets its own grid row, independent of panel height. */
+.stage:has(> .tool-head + [data-view]:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100svh;
+  padding-top: clamp(.75rem, 31svh - 14rem, 3rem);
+  row-gap: clamp(.5rem, 2.5svh - .5rem, 1rem);
+}
+.tool-head { display: none; }
+.tool-head:has(+ [data-view]:not([hidden])) {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-self: center;
+  width: min(100%, 33rem);
+  margin-top: clamp(0rem, 37svh - 17.4rem, 5.25rem);
+}
+/* Short screens scroll only the controls. The dock and both headers stay put. */
+.tool-head + [data-view] {
+  min-height: 0;
+  max-height: 100%;
+  align-self: start;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bcd8cd85 transparent;
+  overscroll-behavior: contain;
+}
+.tool-head + .panel { align-self: stretch; }
+#tuner.panel, #chords.panel { overflow-y: auto; }
+#chord-practice { border-radius: .95rem; }
+.tool-head h1 {
+  grid-column: 2;
+  margin: 0;
+  color: #f2f7ee;
+  text-align: center;
+  font-size: clamp(1.35rem, 4.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+.tool-head h1:focus { outline: none; }
+.tool-head > :is(button, details, .tool-actions) { grid-column: 3; justify-self: end; }
+.tool-head :is(button, summary) {
+  display: grid;
+  place-items: center;
+  min-height: 39px;
+  padding: .32rem 1.15rem;
+  border: 1px solid #f1f5ff61;
+  border-radius: 99px;
+  background: #142237aa;
+  color: #fff;
+  box-shadow: none;
+  list-style: none;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 995px) {
+  .stage:has(> .tool-head + [data-view]:not([hidden])) { padding-bottom: 4.5rem; }
+}
+@media (max-width: 470px) and (orientation: portrait) {
+  .stage:has(> .tool-head + [data-view]:not([hidden])) { padding-bottom: 7.4rem; }
+}
+@media (max-width: 470px) and (max-height: 640px) and (orientation: portrait) {
+  .stage:has(> .tool-head + [data-view]:not([hidden])) { row-gap: .25rem; padding-top: .35rem; }
+}
+@media (max-width: 480px) {
+  .tool-head h1 { font-size: 1.2rem; }
+  .tool-head :is(button, summary) { padding-inline: .45rem; font-size: .8rem; }
+}
+@media (max-width: 370px) {
+  .tool-head:has(+ [data-view]:not([hidden])) { grid-template-columns: minmax(0,1fr) auto; }
+  .tool-head h1 { grid-column: 1; justify-self: start; text-align: left; }
+  .tool-head > :is(button, details, .tool-actions) { grid-column: 2; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage:has(> .tool-head + [data-view]:not([hidden])) { row-gap: .25rem; }
+  .stage:has(> .tool-head + [data-view]:not([hidden])) .topbar { padding-block: 0 !important; }
+  .tool-head + [data-view] { margin-top: 0 !important; }
+  #tuner.panel, #chords.panel { padding-block: .4rem; }
+  #tuner.panel { grid-template-columns: minmax(230px, min(46%, 360px)) minmax(0, 1fr); }
+  #tune-bottom > .actions { flex-wrap: wrap; }
+  .tool-head h1 { font-size: 1.35rem; }
+  .tool-head :is(button, summary) { min-height: 32px; padding-block: .2rem; }
+}
+.mode-tool {
+  width: min(100%, 62rem);
+  padding: 0;
+  color: #fff;
+  text-align: left;
+}
+.mode-tool-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr); gap: .7rem; }
+.mode-card {
+  min-width: 0;
+  border: 1px solid #d8eee647;
+  border-radius: .9rem;
+  background: #16291fe8;
+  padding: clamp(.8rem, 2.2vw, 1.3rem);
+  box-shadow: 0 .35rem 1.3rem #0b191935;
+}
+.mode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+}
+.mode-tool button {
+  min-height: 41px;
+  padding: .38rem .72rem;
+  background: #ffffff12;
+  color: #fff;
+  border: 1px solid #d8eee653;
+  border-radius: .56rem;
+  box-shadow: none;
+  font-size: .84rem;
+  font-weight: 650;
+}
+.mode-tool button[aria-pressed=true] { background: #d4ecde; color: #15332a; }
+.mode-tool button.mode-primary { background: var(--stage-hi); color: var(--stage-c); border-color: var(--stage-hi); }
+.mode-tool button:disabled { opacity: .55; cursor: default; }
+
+.mode-controls { display: flex; flex-direction: column; gap: .7rem; }
+.mode-controls fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mode-controls legend { padding: 0; margin-bottom: .42rem; font-size: .84rem; font-weight: 650; }
+.drill-instrument {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  min-width: 0;
+  font-size: .83rem;
+}
+.drill-instrument select,
+.precision-fields input, .precision-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: .28rem .42rem;
+  border: 1px solid #d8eee653;
+  border-radius: .5rem;
+  color: #fff;
+  background: #192a23;
+  color-scheme: dark;
+}
+
+#chord-practice .mode-tool-grid {
+  gap: 1px;
+  border-radius: .95rem;
+  border: 1px solid #d8eee64d;
+  overflow: hidden;
+  background: #c2dfce60;
+}
+#chord-practice .mode-card {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #152b23f5;
+}
+#chord-practice .drill-controls { background: #1b332af5; }
+.drill-stage { display: grid; grid-template-rows: auto minmax(9rem, 1fr) auto; gap: .7rem; }
+.drill-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem .72rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid #d8eee633;
+}
+#drill-name {
+  color: var(--moonlite-mauve);
+  font-size: clamp(2rem, 5.2vw, 3.45rem);
+  font-weight: 760;
+  line-height: 1;
+}
+#drill-description { color: #e3ece4; font-size: .88rem; }
+.drill-board {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .35rem;
+  padding: .35rem 0;
+  text-align: center;
+}
+#drill-diagram {
+  display: grid;
+  place-items: center;
+  width: min(100%, 13rem);
+  padding: .5rem;
+  background: #f1f1df;
+  border-radius: .7rem;
+}
+#drill-diagram svg { width: 100%; height: clamp(8rem, 24vh, 11rem); }
+#drill-pool[hidden], #drill-diagram[hidden] { display: none; }
+.drill-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; }
+#chord-practice .drill-reveal {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 33px;
+  padding-inline: .12rem;
+  border: 0;
+  color: #d8f0e2;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+#chord-practice .drill-reveal:hover { color: #fff; }
+.drill-level-options, .drill-modes { display: flex; flex-wrap: wrap; gap: .3rem; }
+.drill-level-options label { position: relative; flex: 1 1 auto; margin: 0; }
+.drill-level-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.drill-level-options span {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: .2rem .4rem;
+  border: 1px solid #d8eee653;
+  border-radius: .48rem;
+  font-size: .77rem;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+.drill-level-options input:checked + span { color: #15332a; background: #d4ecde; }
+.drill-level-options input:focus-visible + span {
+  outline: 2px solid var(--stage-hi);
+  outline-offset: 2px;
+}
+.drill-modes { justify-content: flex-start; }
+.drill-modes button { flex: 1 1 auto; }
+.drill-pool { display: flex; flex-wrap: wrap; gap: .35rem; }
+.drill-pool button { min-height: 34px; }
+.mode-tip { margin: 0; color: #e1e9df; font-size: .83rem; }
+
+.chord-library-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .55rem;
+  margin-bottom: .6rem;
+}
+#chords .chord-library-header .chord-tabs { width: auto; margin: 0; }
+.chord-library-header .chord-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .42rem;
+  margin-inline-start: auto;
+}
+
+#tuner > .precision-controls {
+  order: 5;
+  min-width: 0;
+  padding: .28rem .52rem;
+  border: 1px solid #d8eee642;
+  border-radius: .62rem;
+  color: #eef8f3;
+  background: #192e27;
+  font-size: .77rem;
+  text-align: center;
+}
+/* The active tool heading already names the precision tuner. */
+#precision-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.precision-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem .45rem;
+  padding: .3rem .18rem .1rem;
+}
+.precision-fields label { margin: 0; }
+.precision-fields input, .precision-fields select { width: auto; min-height: 32px; padding: .18rem .38rem; }
+.precision-fields input { width: 5em; }
+#precision-reading { flex-basis: 100%; margin: 0; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 900px) and (min-height: 521px) {
+  #tuner.panel:has(> .precision-controls:not([hidden])) {
+    grid-template-rows: auto auto 1fr auto auto !important;
+  }
+  #tuner.panel:has(> .precision-controls:not([hidden])) > #hs-row {
+    grid-row: 2 / 6 !important;
+  }
+  #tuner > .precision-controls { grid-column: 1; grid-row: 5; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .mode-tool-grid { grid-template-columns: minmax(0, 1fr); }
+  .chord-library-header .chord-top { margin-inline-start: 0; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .mode-tool-grid { gap: .48rem; }
+  .mode-card { padding: .55rem; }
+  .drill-stage, .mode-controls { gap: .42rem; }
+  .drill-stage { grid-template-rows: auto minmax(6.5rem, 1fr) auto; }
+  .drill-heading { padding-bottom: .3rem; }
+  #drill-diagram svg { height: 6.5rem; }
+  .drill-instrument select, .mode-tool button { min-height: 34px; }
+  .drill-pool { gap: .25rem; }
+  .drill-pool button { padding-inline: .38rem; }
+  .drill-instrument { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .drill-controls legend { margin-bottom: .26rem; }
+  .drill-level-options span { min-height: 33px; }
+  .chord-library-header { margin-bottom: .3rem; gap: .28rem; }
+  #chords .chord-library-header .chord-tabs { margin-inline: 0 !important; }
+  #tuner > .precision-controls { grid-column: 2; grid-row: 2 / 4; padding: .25rem .38rem; }
+  #tuner.panel:has(> .precision-controls:not([hidden])) > #hs-row {
+    grid-row: 4 !important;
+    align-self: center;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+  .drill-actions { grid-template-columns: minmax(0, 1fr) auto auto; }
+  #chord-practice .drill-reveal { grid-column: auto; }
+}

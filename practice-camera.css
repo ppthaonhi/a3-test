@@ -1,0 +1,64 @@
+/* Keep the lesson and the mirror visible together when there's room. */
+.practice-camera {
+  min-width:0; text-align:center; background:var(--aqua-panel);
+  color:var(--ocean); border:1px solid var(--rim); border-radius:1.35rem;
+  padding:clamp(.8rem,2vw,1.3rem); box-shadow:0 .5rem 2rem #102b5210;
+}
+:root[data-theme=dark] .practice-camera { background:var(--night-panel); color:var(--night-text); }
+#chords .practice-camera {
+  width:min(100%,40rem); margin:clamp(.4rem,2vh,1rem) auto;
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:.75rem;
+  --ht-height:min(46dvh,28rem);
+}
+#chords .practice-camera h2 {
+  font-size:1.3rem; margin:0; color:inherit; text-align:left; line-height:1.25;
+}
+.practice-camera :is(.practice-status,.practice-view,small) { grid-column:1/-1; }
+.practice-camera .practice-status {
+  font-size:.93rem; color:inherit; line-height:1.4; margin:0; text-align:left;
+}
+.practice-camera small {
+  color:var(--subtle); text-align:left; line-height:1.5; font-size:.83rem;
+}
+.practice-view:has(> video[hidden]:only-child) { display:none; }
+.practice-view video:not([hidden]) { width:100%; max-height:var(--ht-height,38dvh); object-fit:contain; }
+#chords .practice-camera .camera-trigger, #learn #learn-root button.camera-trigger {
+  color:var(--stage-c); background:var(--stage-hi); border:1px solid transparent;
+  border-radius:2rem; padding:.55rem 1rem; font-size:.9rem; font-weight:600; min-height:2.4rem;
+}
+#chords .practice-camera .camera-trigger[data-active=true], #learn #learn-root button.camera-trigger[data-active=true] {
+  background:var(--field); color:var(--ocean); border-color:var(--rim);
+}
+#chords .practice-camera .camera-trigger:hover, #learn #learn-root button.camera-trigger:hover {
+  box-shadow:0 0 0 1px var(--teal);
+}
+#learn #learn-root .sl-row:has(.camera-trigger) { flex-wrap:wrap; gap:.5rem; }
+#lesson-camera { margin:1rem auto 0; width:min(100%,36rem); --ht-height:38dvh; }
+#lesson-camera .practice-view { margin-top:.6rem; }
+.practice-camera .ht-info { padding-bottom:0; }
+#camera-check-host { --ht-height:min(38dvh,22rem); }
+@media (min-width:880px) {
+  #learn.song-study:not([hidden]):has(#lesson-camera:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,2.1fr) minmax(17rem,1fr);
+    align-items:start; gap:1rem;
+  }
+  #lesson-camera { margin-top:0; position:sticky; top:0; --ht-height:44dvh; }
+}
+@media (max-width:540px) {
+  #chords #chords-root .chord-tabs button { padding-inline:clamp(.6rem,3vw,1rem)!important; font-size:.89rem; }
+  #chords .chord-tabs .tab-ico { display:none; }
+  #chords .practice-camera h2 { font-size:1.08rem; }
+  #chords .practice-camera .camera-trigger { padding-inline:.7rem; }
+}
+#chords .practice-camera .ht-poster {
+  grid-column:1/-1; justify-self:center; max-width:95%; max-height:27dvh;
+  object-fit:contain; filter:drop-shadow(0 .4rem .4rem #15253726);
+}
+.ht-poster[data-flipped=true] { transform:scaleX(-1); }
+.camera-trigger[data-active=true] ~ .ht-poster { display:none; }
+@media (max-width:879px) {
+  #learn.song-study:not([hidden]):has(#lesson-camera:not([hidden])) {
+    display:grid; gap:.75rem; grid-template-columns:minmax(0,1fr);
+  }
+  #lesson-camera { grid-row:1; margin-top:0; --ht-height:min(30dvh,17rem); }
+}

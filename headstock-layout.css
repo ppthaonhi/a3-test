@@ -1,0 +1,19 @@
+/* Keep every tuning key tappable even in short landscape layouts. */
+#tuner #hs-row .hs-inst {
+  min-height:max(178px, calc(38px * var(--peg-rows)));
+  max-width:100%;
+  --peg-size:clamp(32px, min(14% , var(--hh) / var(--peg-rows) - 6px), 48px);
+}
+#tuner #hs-row .hs-inst .headstock-peg.svg-peg {
+  width:var(--peg-size);
+  font-size:clamp(12px, var(--pf), 17px);
+}
+#tuner #hs-row .hs-inst .hs-number {
+  position:absolute;
+  left:calc(100% + 3px);
+  font-size:clamp(10px, .8em, 13px);
+  color:#c4d3e5;
+  font-weight:700;
+}
+#tuner #hs-row .hs-inst .hs-number.right { left:auto; right:calc(100% + 3px); }
+#tuner #hs-row .hs-inst .hs-bubble { min-width:28px; }

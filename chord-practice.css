@@ -1,0 +1,140 @@
+/* Same palette as the other two instrument tools. */
+#chord-practice {
+  --cp-field:#ffffffdb;
+  --cp-panel:var(--aqua-panel);
+  --cp-tint:var(--aqua);
+  --cp-ink:var(--ocean);
+  --cp-ok:#096462;
+  --cp-error:var(--mauve-deep);
+  --cp-space:clamp(1.64rem,4.4svh,2.4rem);
+  color:var(--cp-ink);
+  text-shadow:none;
+}
+:root[data-theme=dark] #chord-practice {
+  --cp-field:var(--night-bg);
+  --cp-panel:var(--night-raised);
+  --cp-tint:#244e60;
+  --cp-ok:var(--night-aqua);
+  --cp-error:#ffb8d4;
+}
+#chord-practice .mode-tool-grid {
+  background:var(--rim); border-color:var(--rim);
+  grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr);
+}
+body[data-sky=cloud] #chord-practice .drill-stage {
+  background:var(--cosmic-panel);
+  grid-template-rows:auto 1fr auto;
+  gap:.58rem;
+}
+:root[data-theme=dark] body[data-sky=cloud] #chord-practice .drill-stage { background:var(--cosmic-sky); }
+body[data-sky=cloud] #chord-practice .drill-controls { background:var(--cp-panel); gap:1rem; }
+#chord-practice :is(legend,.drill-instrument,.drill-level-options span,button) { font-size:.9rem; }
+#chord-practice .drill-heading {
+  align-items:center; border-color:var(--rim); padding-bottom:.55rem;
+}
+#chord-practice #drill-name { color:var(--cp-ink); font-size:clamp(1.7rem,4.7svh,2.5rem); }
+#chord-practice :is(#drill-description,.chord-preset-heading,.mode-tip) { color:var(--cp-ink); }
+#chord-practice #drill-listen { margin-inline-start:auto; border-radius:2rem; min-height:2.24rem; }
+#chord-practice .drill-board {
+  min-width:0; grid-template-columns:minmax(0,1fr); gap:.44rem; padding:0;
+}
+#chord-practice .cp-prompt { display:flex; align-items:center; gap:.6rem; font-size:1.08rem; }
+#chord-practice #cp-hear {
+  display:inline-flex; gap:.4rem; align-items:center; justify-content:center;
+  font-size:1.1rem; background:var(--cp-tint); border:1px solid var(--rim);
+  border-radius:2rem; color:var(--cp-ink); min-height:2.36rem; padding:.3rem .92rem;
+}
+#cp-hear svg { width:1.12rem; height:1.12rem; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; fill:none; stroke-linecap:round; }
+#chord-practice #drill-diagram {
+  display:grid; position:relative; isolation:isolate; align-items:stretch; justify-items:stretch;
+  grid-template-columns:repeat(var(--cp-count),minmax(0,1fr));
+  width:min(100%,calc(3.2rem + var(--cp-count)*3.3rem));
+  padding:.36rem 1.6rem .48rem; background:var(--cp-field);
+  border-radius:1rem; border:1px solid var(--rim);
+}
+#chord-practice .cp-ruler {
+  position:absolute; left:.32rem; top:calc(.36rem + 1.85rem);
+  display:grid; grid-auto-rows:var(--cp-space); align-items:center; width:1.25rem;
+  font-size:.81rem; font-weight:600; opacity:.85;
+}
+#chord-practice button.cp-string {
+  position:relative; display:grid; grid-template-rows:1.85rem auto 1.9rem;
+  grid-template-columns:minmax(0,1fr); align-items:stretch; justify-items:stretch;
+  padding:0; gap:0; min-width:0; margin:0; background:none;
+  color:var(--cp-ink); border:0; border-radius:.52rem; line-height:1;
+  font-variant-numeric:tabular-nums; touch-action:manipulation;
+}
+#chord-practice .cp-string .cp-neck {
+  display:grid; position:relative; grid-template-rows:repeat(var(--cp-rows),var(--cp-space)); place-items:center;
+}
+#chord-practice .cp-neck::before {
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--cp-space) - 1.5px),
+    color-mix(in srgb,var(--cp-ink) 36%,transparent) calc(var(--cp-space) - 1.5px) var(--cp-space));
+  box-shadow:inset 0 1.5px 0 var(--rim);
+}
+#chord-practice .cp-nut .cp-neck::before { box-shadow:inset 0 .24rem 0 var(--cp-ink); }
+#chord-practice .cp-first .cp-neck::before { left:50%; }
+#chord-practice .cp-last .cp-neck::before { right:50%; }
+#chord-practice .cp-neck::after {
+  content:""; position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%);
+  width:var(--cp-width); background:var(--cp-ink); opacity:.76;
+}
+#chord-practice .cp-string :is(.cp-finger,.cp-number,.cp-open) {
+  display:grid; place-items:center; position:relative; z-index:1; color:inherit;
+}
+#chord-practice .cp-open { font-size:1.38rem; }
+#chord-practice .cp-number {
+  align-self:end; margin-inline:.12rem; min-height:1.6rem;
+  background:var(--cp-panel); border-radius:.6rem; font-size:.86rem;
+}
+#chord-practice .cp-string .cp-finger {
+  width:min(1.68rem,calc(var(--cp-space) - .28rem)); aspect-ratio:1;
+  background:var(--stage-hi); color:var(--stage-c); border-radius:50%; font-size:.85rem; font-weight:750;
+}
+#chord-practice button.cp-string:is(:hover,:focus-visible) { background:color-mix(in srgb,var(--cp-tint) 55%,transparent); }
+#chord-practice button.cp-string:is(:hover,:focus-visible) .cp-neck::after { width:.25rem; opacity:1; }
+#chord-practice .cp-string:is([data-result=hint],[data-result=right]) .cp-number {
+  color:var(--cp-ok); outline:1px solid currentColor;
+}
+#chord-practice .cp-string[data-result=right] { background:var(--cp-tint); }
+#chord-practice .cp-string[data-result=wrong] { background:var(--mauve-light); }
+#chord-practice .cp-string[data-result=wrong] .cp-number { background:var(--stage-hi); color:var(--stage-c); }
+#chord-practice #cp-feedback {
+  margin:0; min-height:2.7em; font-size:.95rem; line-height:1.35; font-weight:570;
+  display:grid; align-content:center; text-wrap:pretty;
+}
+#cp-feedback[data-result=right] { color:var(--cp-ok); }
+#cp-feedback[data-result=wrong] { color:var(--cp-error); }
+#chord-practice .drill-actions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+#chord-practice .drill-actions button { padding:.42rem .36rem; min-height:2.5rem; border-radius:2rem; }
+#chord-practice .drill-actions #drill-shape {
+  grid-column:auto; justify-self:stretch; color:var(--cp-ink); background:var(--cp-field); border:1px solid var(--rim); text-decoration:none;
+}
+#chord-practice .drill-instrument select { color-scheme:light; background:var(--cp-field); border-color:var(--rim); color:inherit; }
+:root[data-theme=dark] #chord-practice .drill-instrument select { color-scheme:dark; }
+#chord-practice .drill-controls .drill-level-options input:not(:checked)+span,
+#chord-practice .drill-controls button[aria-pressed=false] { color:var(--cp-ink); background:var(--cp-field); }
+#chord-practice .cp-reference {
+  margin-top:auto; display:grid; gap:.44rem; border-top:1px solid var(--rim); padding-top:.92rem;
+  font-size:.88rem; line-height:1.4;
+}
+#chord-practice .cp-reference span { white-space:pre-wrap; }
+#chord-practice button:not(.cp-string):enabled:hover { box-shadow:inset 0 0 0 1.5px var(--cp-ink); }
+#chord-practice button:focus-visible { outline:2px solid var(--cp-ok); outline-offset:2px; }
+@media (max-height:740px) {
+  #chord-practice { --cp-space:1.56rem; }
+  #chord-practice .mode-card { padding:.75rem; }
+  #chord-practice .drill-heading { padding-bottom:.35rem; }
+  body[data-sky=cloud] #chord-practice :is(.drill-stage,.drill-controls) { gap:.45rem; }
+  #chord-practice .drill-board { gap:.25rem; }
+}
+@media (max-width:710px) {
+  #chord-practice .mode-tool-grid { grid-template-columns:minmax(0,1fr); }
+  #chord-practice .mode-card { padding:.86rem; }
+  #chord-practice .drill-actions { gap:.35rem; }
+  #chord-practice .drill-actions button { font-size:.86rem; padding:.36rem .15rem; }
+  #chord-practice .drill-heading { gap:.3rem; }
+  #chord-practice #drill-diagram { padding-inline:1.28rem; }
+  #chord-practice .cp-ruler { left:.08rem; }
+}

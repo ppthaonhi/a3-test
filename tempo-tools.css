@@ -1,0 +1,564 @@
+/* Scale the controls within the space between the shared header and dock. */
+#tempo, #speed {
+  width: min(100%, 35rem);
+  container: tempo / size;
+  height: 100%;
+  padding: .15rem 0 .55rem;
+  border-radius: 0;
+  color: white;
+  text-shadow: 0 2px 12px #0b142680;
+}
+:is(#tempo, #speed) > :is(#tempo-controls, .speed-player) {
+  font-size: clamp(.84rem, 1.68cqh, .97rem);
+  --tempo-gap: clamp(6px, 4.15cqh - 9px, 18px);
+  --tempo-button: clamp(32px, 5.7cqh, 37px);
+}
+:is(#tempo, #speed) > :is(#tempo-controls, .speed-player) {
+  width: min(100%, 27em);
+  margin: 0 auto;
+}
+:is(#tempo, #speed) .readout {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 0 auto;
+  gap: calc(.5 * var(--tempo-gap)) .7rem;
+}
+:is(#tempo, #speed) .readout input {
+  font-size: clamp(3rem, min(12cqh, 16vw), 5.45em);
+  width: min(100%, 3.65ch);
+  min-width: 0;
+  padding: .12em;
+  line-height: 1;
+  background: rgb(36 36 44 / 32%);
+  border-radius: clamp(.85rem, 2vw, 1.35rem);
+}
+:is(#tempo, #speed) .readout input { appearance: textfield; cursor: text; }
+:is(#tempo, #speed) .readout input:focus {
+  background: rgb(36 36 44 / 48%);
+  outline: 2px solid var(--stage-hi);
+  outline-offset: 0;
+}
+:is(#tempo, #speed) .readout label {
+  grid-column: 1 / -1;
+  font-size: clamp(.74rem, 2.15cqh, .94em);
+  line-height: 1.2;
+  letter-spacing: .14em;
+}
+:is(#tempo, #speed) button:not(.primary) {
+  background: #142237aa;
+  border-color: #f1f5ff61;
+  color: #fff;
+  font-size: clamp(.79rem, 2.42cqh, 1em);
+  min-height: var(--tempo-button);
+  padding: .22rem .55rem;
+}
+:is(#tempo, #speed) :is(button, input[type=range]):focus-visible { outline: 2px solid var(--stage-hi); outline-offset: 3px; }
+:is(#tempo, #speed) .tempo-adjust { margin-top: calc(.65 * var(--tempo-gap)); }
+:is(#tempo, #speed) .tempo-adjust, #tempo .tempo-options > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.35rem, 1vw, .75rem);
+}
+:is(#tempo, #speed) .readout button, :is(#tempo, #speed) .tempo-adjust button {
+  display: grid;
+  place-items: center;
+  width: var(--tempo-button);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+}
+:is(#tempo, #speed) .readout button svg {
+  width: min(1.1rem, var(--tempo-button) * .55);
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+:is(#tempo-bpm-slider, #speed-bpm-slider) {
+  flex: 1;
+  min-width: 0;
+  min-height: 26px;
+  margin: 0;
+  accent-color: var(--stage-hi);
+  cursor: pointer;
+}
+#tempo .tempo-options { margin-top: calc(1.1 * var(--tempo-gap)); }
+#tempo .tempo-options h2, :is(#tempo, #speed) .accent-heading h2 {
+  margin: 0 0 calc(.5 * var(--tempo-gap));
+  font-size: clamp(.82rem, 2.45cqh, 1.03em);
+  line-height: 1.2;
+  font-weight: 700;
+}
+#tempo .tempo-options button { min-width: min(13%, 3.35em); border-radius: .65rem; padding-inline: .5rem; }
+#tempo .tempo-options button[aria-pressed=true] {
+  background: var(--stage-hi);
+  border-color: var(--stage-hi);
+  color: var(--stage-c);
+  font-weight: 800;
+}
+#tempo #tempo-meter-options > div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: min(.38rem, 1.1cqw);
+}
+#tempo #tempo-meter-options button { min-width: 0; padding-inline: 0; font-size: clamp(12px, 4.3cqw, 1em); }
+
+/* Filled circles mark accents. A separate outer ring tracks the current pulse. */
+:is(#tempo-accents, #speed-accents) {
+  margin-block: var(--tempo-gap, .75rem);
+  --pulse-size: clamp(29px, 5cqh, 34px);
+}
+:is(#tempo, #speed) .accent-heading {
+  display: flex;
+  gap: .75em;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: calc(.45 * var(--tempo-gap));
+}
+:is(#tempo, #speed) .accent-heading h2 { margin: 0; }
+:is(#tempo-accents, #speed-accents) button.accent-reset {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .36em;
+  min-height: 24px;
+  padding: .18em .55em;
+  border-radius: 99px;
+  border: 1px solid #ffffff42;
+  color: white;
+  background: #14223788;
+  box-shadow: none;
+  font-size: clamp(12px, .86em, .82rem);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.accent-reset svg { width: 1.05em; height: 1.05em; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.accent-reset.automatic .reset-icon, .accent-reset:not(.automatic) .lock-icon { display: none; }
+:is(#tempo-accents, #speed-accents) button.accent-reset:disabled {
+  opacity: .83;
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+}
+:is(#tempo-accents, #speed-accents) .beats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(5px, 1.8cqw, .55rem);
+  margin: 0;
+}
+:is(#tempo-accents, #speed-accents) .beats .beat {
+  display: grid;
+  place-items: center;
+  width: var(--pulse-size);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #ffffff65;
+  border-radius: 50%;
+  background: #1422379c;
+  color: #fff;
+  box-shadow: none;
+  font-size: clamp(12px, .95em, .88rem);
+  font-weight: 550;
+  line-height: 1;
+  touch-action: manipulation;
+}
+:is(#tempo-accents, #speed-accents) .beats .beat[aria-pressed=true] {
+  background: var(--stage-hi);
+  border-color: var(--stage-hi);
+  color: var(--stage-c);
+  font-weight: 850;
+}
+:is(#tempo-accents, #speed-accents) .beats .beat:enabled:hover { border-color: white; }
+:is(#tempo-accents, #speed-accents) .beats .beat:disabled { cursor: not-allowed; opacity: .76; }
+:is(#tempo-accents, #speed-accents) .beats .beat.active {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #162137aa, 0 0 0 4px white;
+}
+:is(#tempo, #speed) .actions {
+  --action-gap: .75em;
+  display: grid;
+  grid-template-columns: repeat(2, calc((100% - var(--action-gap)) / 2));
+  width: min(100%, 25em);
+  margin: 0 auto;
+  align-items: stretch;
+  gap: var(--action-gap);
+}
+:is(#tempo, #speed) .actions > button {
+  min-width: 0;
+  min-height: clamp(40px, 7cqh, 50px);
+  padding: .4em .45em;
+  font-size: min(1.06em, 4.8cqw);
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 99px;
+}
+:is(#tempo, #speed) .actions :is(#play,#speed-play).is-playing { background: #922e43; color: #fff; border-color: #ffc3ce; }
+/* The two modes anchor the readout and transport to the same edges. */
+@media (min-height: 521px), (orientation:portrait) {
+  .stage .tool-head:has(+ [data-view]:not([hidden])) {
+    margin-top:clamp(0px,16svh - 118px,86px);
+  }
+  @media (max-width:700px) {
+    .stage:has(> .tool-head + [data-view]:not([hidden])) { padding-top:clamp(5px,10svh - 65px,32px); row-gap:clamp(4px,4svh - 23px,13px); }
+  }
+  :is(#tempo, #speed) > :is(#tempo-controls, .speed-player), :is(#tempo, #speed) .tempo-speed, :is(#tempo, #speed) .tempo-rhythm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(#tempo, #speed) > :is(#tempo-controls, .speed-player) {
+    height: 100%;
+    padding-block: clamp(0px, 4cqh - 8px, 30px) clamp(0px, 3cqh - 6px, 22px);
+  }
+  #tempo #tempo-controls { grid-template-rows: auto 1fr; }
+  #tempo .tempo-rhythm { display: flex; flex-direction: column; justify-content: space-between; }
+  :is(#tempo, #speed) .tempo-adjust { margin-top: clamp(4px, 2.2cqh - 6px, 19px); }
+  #tempo .tempo-options:first-child { margin-top: clamp(4px, 8cqh - 16px, 56px); }
+  #tempo .tempo-options + .tempo-options, #tempo-accents { margin-block: 0; }
+  #speed .speed-player { grid-template-rows: auto minmax(0,1fr) auto; }
+  #speed .tempo-rhythm { gap: clamp(7px, 6cqh - 28px, 30px); }
+  #speed .accent-editor { margin-block: 0; }
+  :is(#tempo, #speed) .readout { width: 100%; }
+}
+@container tempo (min-height: 48rem) {
+  :is(#tempo, #speed) > :is(#tempo-controls, .speed-player) { --tempo-button: clamp(36px, 4.6cqh, 40px); }
+}
+@media (max-width: 520px) {
+  :is(#tempo, #speed) > :is(#tempo-controls, .speed-player) { font-size: .925rem; --tempo-button: clamp(33px, 6cqh, 40px); }
+  #tempo .tempo-options button { padding-inline: .3rem; }
+}
+@media (max-height: 695px) {
+  #tempo, #speed { padding-bottom: .35rem; }
+  :is(#tempo, #speed) .readout input { padding-block: .05em; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Split the stack only when there isn't enough height for a full column. */
+  :is(#tempo, #speed):not([hidden]) {
+    display: grid;
+    align-items: safe center;
+    width: min(100%, 48rem);
+    padding-block: .1rem;
+  }
+  :is(#tempo, #speed) > :is(#tempo-controls, .speed-player) {
+    --tempo-gap: clamp(.35rem, 4svh - .45rem, .9rem);
+    --tempo-button: min(2.1rem, 17cqh);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+  }
+  :is(#tempo, #speed) .readout input { font-size: clamp(2.7rem, 13vh, 4.45rem) !important; }
+  #tempo .tempo-options h2 { font-size: min(.82rem, 7.5cqh); }
+  #tempo .tempo-options button { font-size: min(.8rem, 2.9cqw); padding-inline: .36rem; }
+  #tempo #tempo-meter-options > div { gap: min(.32rem, .55cqw); }
+  #tempo #tempo-meter-options button { font-size: clamp(11px, 2.45cqw, .88em); }
+  #tempo .tempo-options:first-child { margin-top: 0; }
+  :is(#tempo, #speed) .actions > button { min-height: 39px; padding: .2em .3em; font-size: clamp(11px, 2.4cqw, 14px); }
+}
+
+@container tempo (height < 470px) {
+  :is(#tempo-accents, #speed-accents) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    --pulse-size: min(10.8cqw, clamp(25px, 10cqh, 32px));
+    margin-block: min(2cqh, 8px);
+  }
+  :is(#tempo, #speed) .accent-heading { order: 1; margin: 0; }
+  :is(#tempo, #speed) .accent-heading h2, :is(#tempo, #speed) .accent-reset span { display: none; }
+  :is(#tempo, #speed) .accent-editor .accent-reset { width: var(--pulse-size); height: var(--pulse-size); padding: 0; }
+  :is(#tempo, #speed) .beats { gap: 4px; min-width: 0; }
+}
+@container tempo (max-height: 18rem) {
+  :is(#tempo, #speed) > :is(#tempo-controls, .speed-player) { --tempo-button: clamp(27px, 9.5cqh, 32px); }
+  :is(#tempo-accents, #speed-accents) { margin-block: 3px; }
+}
+/* The two metronomes share the same center line and control sizes. */
+:is(#tempo, #speed) .actions .primary::before {
+  content:""; display:inline-block; width:.78em; height:.78em; margin-inline-end:.52em;
+  background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%);
+}
+:is(#tempo, #speed) .actions .primary.is-playing::before {
+  clip-path:none; border-radius:1px;
+}
+
+/* Keep extended meters on a single row. */
+#speed #speed-beats:has(:nth-child(9)) {
+  gap:clamp(2px, 2cqw - 4px, 5px); min-width:0; width:100%;
+}
+#speed #speed-beats:has(:nth-child(9)) .beat {
+  width:var(--pulse-size); min-height:0; font-size:clamp(10px,3.4cqw,13px); line-height:1;
+}
+#speed .speed-transport [hidden], #speed button[hidden] { display:none; }
+#speed #speed-hold[aria-pressed=true] { color:var(--stage-hi); border-color:currentColor; }
+#speed .tempo-adjust input:disabled { opacity:.65; }
+
+/* The plan fills just the space between BPM editing and the rhythm controls. */
+.speed-plan {
+  min-width:0; min-height:0; width:100%; height:100%; max-height:26rem;
+  align-self:center; display:grid; grid-template-rows:auto minmax(0,1fr);
+  padding-block:clamp(8px,5cqh - 12px,32px);
+  gap:clamp(7px,2.2cqh,17px);
+}
+#speed-quick {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(6.8em,1.55fr);
+  align-items:end; gap:clamp(5px,.72em,12px); min-width:0;
+  margin:0; padding:0; border:0; font-size:clamp(12px,.94em,15px);
+}
+#speed-quick > * { display:grid; min-width:0; gap:.28em; font-weight:600; line-height:1.25; }
+#speed-quick label { margin:0; }
+#speed-quick input, #speed-quick select {
+  width:100%; min-width:0; min-height:0; height:clamp(27px,5.4cqh,37px);
+  padding:0; background:#14223794; border-radius:.65em; border:1px solid #ffffff50;
+  color:white; font-size:1.16em; font-weight:650; text-align:center; font-variant-numeric:tabular-nums;
+  display:block; appearance:textfield; box-shadow:none;
+}
+#speed-quick input::-webkit-inner-spin-button { appearance:none; }
+#speed-quick input:hover:enabled, #speed-quick select:hover:enabled { border-color:var(--stage-hi); }
+#speed-quick input:focus:invalid { outline:2px solid var(--stage-hi); }
+#speed-quick .speed-rate > div { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+#speed-quick #speed-every { border-radius:.65em 0 0 .65em; }
+#speed-quick select {
+  width:4.85em; appearance:none; border-radius:0 .65em .65em 0; border-left:0;
+  font-size:.98em; cursor:pointer; text-align-last:center; padding-right:1.1em;
+}
+#speed-quick .speed-rate > div, .speed-meter { position:relative; }
+#speed-quick .speed-rate > div::after, .speed-meter::after {
+  content:""; position:absolute; right:.6em; top:50%; width:.36em; height:.36em;
+  transform:translateY(-75%) rotate(45deg); border:solid; border-width:0 1.5px 1.5px 0; pointer-events:none;
+}
+#speed-quick option { color:white; background:#242231; }
+#speed-quick:disabled :is(input,select) { cursor:default; opacity:.93; color:#fff; -webkit-text-fill-color:#fff; }
+
+.speed-chart {
+  display:flex; flex-direction:column; min-height:0; min-width:0; margin:0;
+  padding:.55em .85em; gap:.4em; border-radius:1em;
+  border:1px solid var(--rim);
+}
+.speed-chart figcaption {
+  display:flex; align-items:center; gap:.55em; font-size:clamp(12px,.92em,14px);
+  line-height:1.2; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.speed-chart figcaption strong { margin-right:auto; font-size:1.05em; font-weight:650; }
+.speed-chart figcaption:has(#speed-open-metronome:not([hidden])) strong { display:none; }
+#speed-clock::before { content:"·"; margin:0 .35em; }
+#speed #speed-open-metronome, #speed #speed-more, #speed #speed-score {
+  min-height:0; padding:0; color:inherit; border:0; font-size:inherit; background:none; backdrop-filter:none;
+}
+#speed .speed-timing { display:flex; align-items:center; }
+#speed #speed-score:not([hidden]) {
+  display:inline-flex; align-items:center; gap:.32em; min-height:22px; border-radius:.3em;
+  font-weight:600; line-height:1.15; text-decoration:underline; text-underline-offset:.25em; text-decoration-color:var(--rim);
+}
+#speed #speed-score:hover { text-decoration-color:currentColor; }
+#speed #speed-score.record { color:var(--stage-c); }
+#speed-score svg { width:1.2em; height:1.2em; }
+#speed-score:not(.record) svg { display:none; }
+#speed #speed-open-metronome {
+  text-decoration:underline; text-underline-offset:.22em; text-decoration-color:var(--rim); margin-left:auto;
+}
+#speed #speed-more {
+  width:34px; height:28px; flex:none; display:grid; place-items:center;
+  background:#ffffff54; border:1px solid var(--rim); border-radius:.6em;
+}
+#speed #speed-more svg { width:18px; }
+#speed #speed-more:hover { background:var(--foam); }
+#speed .speed-chart [hidden] { display:none !important; }
+#speed-state[data-state=record] { color:var(--stage-c); font-weight:600; }
+.speed-chart figcaption:has(#speed-tap:not([hidden])) strong { display:none; }
+#speed #speed-tap {
+  margin-right:auto; width:8.4em; min-height:28px; padding:0 .3em;
+  border:1px solid var(--rim); border-radius:.6em; background:var(--foam);
+  font-size:inherit; color:var(--ocean); touch-action:manipulation;
+}
+#speed #speed-tap[data-hit=true] { background:var(--aqua); }
+#speed #speed-tap[data-hit=false] { background:var(--stage-hi); color:var(--stage-c); }
+#speed-chart { display:block; flex:1; width:100%; height:0; min-height:0; }
+#speed-form { font-size:clamp(14px,3.6vw,16px); }
+.speed-meter, .speed-count-in { display:flex; align-items:center; justify-content:space-between; gap:1em; padding-block:1em; border-bottom:1px solid var(--edge); }
+#speed-form #speed-meter { appearance:none; padding:.5em 2.1em .5em .85em; min-width:5.5em; cursor:pointer; }
+.speed-count-in { flex-direction:row-reverse; cursor:pointer; }
+.speed-count-in small { display:block; margin-top:.24em; font-size:.89em; color:var(--subtle); line-height:1.42; }
+.speed-count-in input { flex:none; }
+.speed-count-in input { margin:0; width:1.15em; height:1.15em; accent-color:var(--stage-hi); }
+#speed-form fieldset { min-width:0; margin:1em 0; padding:0; border:0; }
+#speed-form #speed-subdivision-options { margin-bottom:0; padding-bottom:1em; border-bottom:1px solid var(--edge); }
+#speed-form #speed-subdivision-options .speed-options { grid-template-columns:repeat(4, minmax(0,1fr)); }
+#speed-form fieldset:disabled, .speed-count-in:has(input:disabled) { opacity:.6; }
+#speed-form fieldset:disabled label > span, .speed-count-in:has(input:disabled) { cursor:default; }
+#speed-form legend { padding:0; margin-bottom:.7em; }
+.speed-options { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.4em; }
+.speed-options label { display:grid; position:relative; }
+.speed-options input { position:absolute; width:1px; height:1px; opacity:0; }
+.speed-options label > span, #speed-subdivision-options button {
+  display:grid; place-content:center; min-height:36px; padding:.35em;
+  color:var(--ocean);
+  font-size:.9em; cursor:pointer; text-align:center; border-radius:.55em; background:var(--field); border:1px solid var(--edge);
+}
+#speed-subdivision-options button:hover, .speed-options input:enabled + span:hover { border-color:var(--stage-hi); }
+.speed-options input:focus-visible + span { outline:2px solid var(--teal); outline-offset:2px; }
+.speed-options input:checked + span, #speed-subdivision-options button[aria-pressed=true], #speed-done { background:var(--stage-hi); color:var(--stage-c); font-weight:700; }
+.speed-help { margin:.75em 0 0; font-size:.9em; line-height:1.4; color:var(--subtle); }
+#speed-done { width:100%; border-radius:.75em; }
+
+@container tempo (width < 405px) {
+  #speed-quick { font-size:12px; gap:4px; }
+  .speed-chart figcaption { font-size:11px; }
+  :is(#tempo, #speed) .actions { --action-gap:5px; }
+  #speed #speed-open-metronome { font-size:0; }
+  #speed #speed-open-metronome::before { content:"Tempo"; font-size:11px; }
+}
+@media (min-height:521px), (orientation:portrait) {
+  @container tempo (height < 660px) {
+    #speed .speed-plan { padding-block:clamp(8px, 4cqh - 9px, 17px); gap:clamp(6px, 2cqh, 12px); }
+    #speed-quick > * { gap:2px; }
+    #speed .speed-chart { padding:6px .7em; }
+    #tempo .tempo-options h2, :is(#tempo,#speed) .accent-heading { margin-bottom:3px; }
+    :is(#tempo,#speed) .readout input { padding-block:.07em; }
+    :is(#tempo,#speed) > :is(#tempo-controls,.speed-player) { --tempo-button:clamp(28px,5.9cqh,35px); }
+  }
+  @container tempo (height < 570px) {
+    :is(#tempo,#speed) > :is(#tempo-controls,.speed-player) { padding-block:clamp(4px,10cqh - 44px,12px); }
+    #speed-quick { font-size:clamp(12px,3.9cqw,14px); gap:6px; }
+    #tempo .tempo-options h2, :is(#tempo,#speed) .accent-heading h2 { font-size:clamp(13px,2.6cqh,15px); }
+    :is(#tempo,#speed) .actions > button { padding-block:.25em; }
+  }
+  @container tempo (height < 510px) {
+    :is(#tempo,#speed) > :is(#tempo-controls,.speed-player) { padding-block:4px; --tempo-gap:6px; }
+    #speed .tempo-rhythm { gap:6px; }
+    #tempo .tempo-options h2, :is(#tempo,#speed) .accent-heading h2 { font-size:13px; }
+    #speed #speed-more { height:26px; }
+    #speed .speed-chart figcaption { font-size:11.5px; }
+    #speed-quick { font-size:12px; gap:4px; }
+    #speed-quick input, #speed-quick select { height:26px; }
+    :is(#tempo,#speed) .accent-editor { --pulse-size:26px; }
+    :is(#tempo,#speed) .readout input { font-size:min(11cqh,16vw); padding-block:.02em; }
+  }
+  @container tempo (height < 470px) {
+    #tempo #tempo-subdivision-options {
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    #tempo .tempo-options h2 { margin:0 0 2px; }
+    #tempo .tempo-options button { min-width:0; padding:0 6px; font-size:13px; }
+    #tempo #tempo-meter-options button { font-size:clamp(11px,4cqw,14px); }
+    #tempo .tempo-options > div { gap:5px; }
+    :is(#tempo,#speed) > :is(#tempo-controls,.speed-player) { --tempo-button:28px; }
+    :is(#tempo,#speed) .actions > button { min-height:34px; padding:.22em .4em; font-size:min(15px,4.8cqw); }
+  }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #speed:not([hidden]) { grid-template-rows:minmax(0,1fr); }
+  #speed > .speed-player { height:100%; grid-template-rows:minmax(0,1fr) auto; row-gap:clamp(6px,4cqh,16px); }
+  #speed .tempo-speed { grid-column:1; grid-row:1; }
+  #speed .speed-plan { display:contents; }
+  #speed-quick { grid-column:1; grid-row:2; }
+  #speed .speed-chart { grid-column:2; grid-row:1; align-self:stretch; }
+  #speed .tempo-rhythm { grid-column:2; grid-row:2; min-width:0; }
+  #speed .readout { margin:0 auto !important; }
+  #speed .tempo-adjust { margin-top:3px; }
+  :is(#tempo,#speed) .actions { --action-gap:4px; }
+  :is(#speed,#tempo) .beats { gap:clamp(2px,1cqw - 2px,5px); }
+  #speed #speed-beats:has(:nth-child(9)) { gap:2px; }
+  #speed #speed-beats:has(:nth-child(9)) .beat { font-size:clamp(9px,1.95cqw,12px); }
+  #speed #speed-accents { gap:4px; }
+  #speed-quick { grid-template-columns:repeat(3,minmax(0,1fr)) minmax(5.6em,1.6fr); }
+  #speed-quick select { width:4.15em; }
+  #speed #speed-open-metronome { font-size:0; }
+  #speed #speed-open-metronome::before { content:"Tempo"; font-size:11px; }
+  @container tempo (width < 620px) {
+    #speed-quick { font-size:clamp(10px,2.2cqw,12px); }
+    #speed .speed-chart figcaption { gap:3px; }
+    #speed .speed-chart figcaption strong { display:none; }
+    #speed .speed-timing { margin-right:auto; }
+    #speed #speed-more { width:26px; }
+    #speed #speed-quick { gap:2px; }
+    #speed #speed-quick label > span { line-height:1.1; }
+    :is(#speed,#tempo) .beats .beat { font-size:clamp(11px,2.5cqw,13px); }
+  }
+  @container tempo (width < 510px) {
+    #speed .speed-timing { display:grid; }
+    #speed-clock::before { content:none; }
+    :is(#tempo,#speed) .tempo-rhythm .actions > :is(#play,#speed-play,#tempo-random,#speed-random,#speed-hold) { font-size:clamp(10px,2.65cqw,13px); padding-inline:2px; }
+  }
+  #speed .speed-chart { padding:3px 6px; gap:2px; }
+  #speed #speed-more { height:24px; }
+  #speed-quick { gap:4px; }
+  #speed-quick input, #speed-quick select { height:26px; }
+  #speed-quick > * { gap:2px; }
+  #speed .speed-chart figcaption { font-size:11px; }
+}
+@container tempo (height < 398px) {
+  :is(#tempo,#speed) .readout label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  :is(#tempo,#speed) .readout input { font-size:clamp(29px,12cqh,43px) !important; padding:.04em; }
+  :is(#tempo,#speed) > :is(#tempo-controls,.speed-player) { padding-block:0; --tempo-button:clamp(24px,10cqh,28px); }
+  #speed .tempo-rhythm { gap:4px; }
+  #speed .speed-plan { gap:6px; padding-block:8px; }
+  #speed-quick input, #speed-quick select { height:24px; }
+  #speed .speed-chart figcaption { font-size:11px; }
+}
+@container tempo (width < 355px) {
+  #speed #speed-quick { font-size:clamp(11px,3.8cqw,12px); gap:4px; }
+  #speed .speed-chart figcaption { gap:4px; }
+  #speed .speed-chart figcaption:has(#speed-clock:not([hidden])) strong { display:none; }
+  #speed .speed-timing { margin-right:auto; }
+  :is(#speed,#tempo) .beats { gap:clamp(2px,1cqw - 2px,5px); }
+  #speed #speed-beats:has(:nth-child(9)) { gap:2px; }
+}
+@container tempo (height < 200px) {
+  #speed #speed-quick { font-size:10px; }
+  :is(#tempo,#speed) .readout input { font-size:25px !important; }
+  #speed .speed-chart { padding-inline:3px; }
+  #speed #speed-open-metronome::before { font-size:10px; }
+  #speed .speed-chart figcaption { gap:1px; }
+  #speed-quick input, #speed-quick select { height:21px; }
+  #speed .speed-chart figcaption { font-size:10px; }
+  #speed #speed-more { height:22px; }
+  #speed .tempo-rhythm { --tempo-gap:4px; }
+  :is(#tempo,#speed) .actions > button { min-height:31px; }
+}
+@media (height < 330px) and (orientation:landscape) {
+  .stage:has(> :is(#tempo,#speed):not([hidden])) .hello b { font-size:20px; }
+}
+@media (height < 540px) and (orientation:portrait) {
+  #tempo,#speed { padding-block:0; }
+}
+/* Leave the highlighted controls visible on short screens, even at large text sizes. */
+@media (max-height:780px) {
+  body #tempo-tour {
+    width:min(330px,calc(100vw - 24px)); padding:12px; font-size:clamp(13px,2.35svh,16px);
+  }
+  body #tempo-tour h2 { font-size:1.12em; margin:.24em 0; }
+  body #tempo-tour p { line-height:1.35; margin:.4em 0 .75em; }
+}
+@media (max-height:580px) {
+  body #tempo-tour {
+    width:min(310px,calc(100vw - 24px)); font-size:13px; padding:9px;
+  }
+  body #tempo-tour .tour-nav button { min-height:34px; padding:.3em .75em; font-size:1em; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  body #tempo-tour { width:clamp(245px,43vw,300px); }
+}
+@container tempo (width < 530px) or (height <= 520px) {
+  #speed .speed-chart figcaption { gap:4px; }
+  #speed .speed-chart figcaption:has(#speed-score:not([hidden])) .speed-timing { flex-wrap:wrap; }
+}
+@container tempo (width < 365px) {
+  #speed .speed-chart figcaption strong { display:none; }
+  #speed .speed-timing { margin-right:auto; }
+  #speed .speed-timing:has(#speed-score:not([hidden])) time { display:none; }
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:600px) {
+  #speed #speed-open-metronome { display:none; }
+  #speed .speed-timing:has(#speed-score:not([hidden])) time { display:none; }
+}

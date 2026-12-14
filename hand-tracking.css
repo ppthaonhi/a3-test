@@ -1,0 +1,30 @@
+/* Each overlay uses the same source dimensions and object-fit as the preview. */
+.ht-frame {
+  isolation:isolate; overflow:hidden; position:relative; border-radius:.85rem;
+  background:#101c2d; width:100%; margin-inline:auto;
+}
+.ht-frame > :is(video,canvas), .ht-frame > #camera-check-preview {
+  display:block; width:100%; height:auto; max-height:var(--ht-height,min(45dvh,24rem));
+  object-fit:contain; padding:0; margin:0; border:0; border-radius:0; background:transparent;
+}
+.ht-frame > video { transform:scaleX(-1); }
+.ht-frame > canvas { position:absolute; inset:0; height:100%; pointer-events:none; }
+.ht-frame > .ht-guitar { opacity:.68; }
+.ht-frame [hidden], .ht-info [hidden] { display:none !important; }
+.ht-info {
+  display:flex; gap:.65rem; flex-wrap:wrap; align-items:center;
+  padding-block:.8rem; color:var(--ocean); text-align:left;
+}
+.ht-info .ht-hint {
+  flex:1 1 12rem; color:inherit; font-size:.84rem; line-height:1.4; margin:0;
+}
+.ht-controls { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.45rem; }
+.ht-info .ht-controls button {
+  min-height:2.22rem; margin:0; padding:.45rem .8rem;
+  color:inherit; border:1px solid var(--edge); border-radius:.75rem;
+  background:var(--field); font:inherit; font-size:.85rem; font-weight:600;
+}
+.ht-info .ht-controls button[aria-pressed="true"] {
+  background:var(--stage-hi); color:var(--stage-c); border-color:transparent;
+}
+.ht-info .ht-controls button:hover { filter:none; box-shadow:0 0 0 1px var(--teal); }

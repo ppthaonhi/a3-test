@@ -1,0 +1,175 @@
+/* The practice controls share an anchor. The panel opens over the page. */
+#practice-actions > button svg {
+  width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round;
+}
+#preset-toggle.has-selection svg { color:var(--stage-hi); }
+#practice-toggle[aria-pressed=true], #preset-toggle[aria-expanded=true] {
+  color:var(--stage-hi); border-color:currentColor;
+}
+#practice-toggle[aria-pressed=true] .practice-play { fill:currentColor; }
+#preset-panel {
+  pointer-events:auto; position:absolute; inset:auto auto calc(100% + .65rem) 0;
+  margin:0; width:min(23rem,100vw - 2rem); max-height:calc(100dvh - 9.5rem);
+  box-shadow:0 12px 42px #08081755; overflow:auto;
+}
+#preset-panel header { flex:none; padding:.72rem .85rem; gap:.6rem; }
+#preset-title { margin-right:auto; font-size:1rem; }
+#preset-panel .studio-close { width:27px; height:27px; min-height:27px; flex:none; font-size:1.1rem; }
+.preset-list {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.44rem; padding:.8rem;
+}
+.preset-list button {
+  display:grid; align-content:center; gap:.16rem .25rem;
+  min-height:3.4rem; padding:.46rem .6rem; border:1px solid var(--edge); border-radius:.65rem;
+  background:var(--field); color:var(--ocean); font-size:.85rem; line-height:1.25; text-align:left;
+}
+.preset-list :is(strong,b) { font-weight:650; }
+.preset-list small { font-size:max(12px,.76rem); font-weight:450; color:var(--subtle); }
+#tempo-preset-list button { grid-template-columns:minmax(0,1fr) auto; }
+#tempo-preset-list strong {
+  grid-area:1 / 2 / 3; align-self:center; font-size:1.13em;
+  font-variant-numeric:tabular-nums; color:var(--ocean);
+}
+#speed-presets button:last-child { grid-column:1/-1; }
+.preset-list button:enabled:hover { border-color:var(--stage-hi); }
+.preset-list button:disabled { opacity:.42; cursor:not-allowed; filter:none; }
+.preset-list button[aria-pressed=true] {
+  border-color:var(--stage-hi); background:var(--stage-hi); color:var(--stage-c);
+}
+#preset-panel button[aria-pressed=true] :is(small,strong) { color:inherit; }
+#chord-presets small { font-weight:550; }
+#chord-practice .drill-controls [hidden] { display:none; }
+.chord-preset-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem; color:#fff;
+  font-weight:650; font-size:1rem; line-height:1.25;
+}
+:is(#chords,#chord-practice) .chord-preset-heading button {
+  background:#ffffff0d; border:1px solid #ffffff38; color:white; border-radius:1rem; font-weight:550;
+  padding:.22rem .64rem; min-height:30px; font-size:.8rem; white-space:nowrap; box-shadow:none;
+}
+#chords #chords-root:has(.chord-preset-view) { flex:1 1 auto; }
+#chords .chord-preset-view .chord-grid9 {
+  flex:1; grid-template-columns:repeat(2,minmax(0,1fr)); min-height:0;
+}
+#chords .chord-preset-view .chord-tile-head b { margin-right:auto; }
+@media (max-width:740px) and (min-height:521px) {
+  #chords .chord-preset-view .chord-tile-head { position:static; flex:none; }
+  #chords .chord-preset-view .chord-grid9 { grid-auto-rows:minmax(102px,1fr); }
+  #chords .chord-preset-view .chord-tile-main { padding:.1rem .15rem .25rem; }
+}
+@media (max-width:640px) and (orientation:portrait) {
+  #chord-practice:has(#drill-preset:not([hidden])) .mode-card { padding:10px; gap:8px; }
+  #chord-practice:has(#drill-preset:not([hidden])) .drill-stage { grid-template-rows:auto auto auto; }
+  #chord-practice:has(#drill-preset:not([hidden])) #drill-diagram svg { height:clamp(88px,16svh,157px); }
+  #drill-preset:not([hidden]) ~ .drill-instrument { grid-template-columns:1fr 42%; align-items:center; }
+}
+@media (max-width:480px) and (orientation:portrait) {
+  #chords.panel:has(.chord-preset-view) { padding:9px 8px; }
+  #chords-root:has(.chord-preset-view) .chord-library-header { row-gap:4px; margin-bottom:5px; }
+  #chords #chords-root:has(.chord-preset-view) .chord-tabs button {
+    min-height:29px; padding-inline:11px!important; font-size:14px;
+  }
+  #chords #chords-root:has(.chord-preset-view) .chord-inst button {
+    min-height:27px; padding-inline:8px; font-size:13px;
+  }
+  #chords .chord-preset-view .chord-grid9 { grid-auto-rows:minmax(86px,1fr); }
+  #chords .chord-preset-view .chord-preset-heading { font-size:15px; }
+}
+@media (min-width:471px) and (max-width:700px) and (min-height:521px) {
+  #practice-actions { bottom:4rem; }
+  body:has(#preset-toggle:not([hidden])) .stage { padding-bottom:7.4rem; }
+}
+@media (min-width:701px) and (max-width:780px) and (min-height:521px) {
+  #practice-actions > button { font-size:13px; padding-inline:9px; gap:6px; }
+}
+@media (max-width:700px) and (min-height:521px) and (max-height:650px) {
+  body:has(#preset-toggle:not([hidden])) #practice-actions { bottom:65px; }
+  body:has(#preset-toggle:not([hidden])) .stage:has(> .tool-head + [data-view]:not([hidden])) {
+    padding-block:4px 114px; row-gap:4px;
+  }
+}
+@media (max-width:420px), (max-height:520px) {
+  #preset-panel { width:min(345px,100vw - 24px); }
+  #preset-panel header { padding:9px 10px; gap:7px; }
+  #preset-title { font-size:15px; }
+  .preset-list { padding:9px; gap:6px; }
+  .preset-list button { font-size:13px; padding:5px 7px; min-height:46px; }
+  .preset-list small { font-size:12px; }
+  #tempo-preset-list strong { font-size:14px; }
+}
+@media (max-width:400px) {
+  #practice-actions { gap:6px; }
+  #practice-actions > button { font-size:13px; padding-inline:9px; gap:6px; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #preset-panel { max-height:calc(100dvh - 70px); }
+  #chords .chord-preset-view .chord-grid9 { grid-template-columns:repeat(auto-fit,minmax(20%,1fr)); }
+}
+@media (orientation:landscape) and (max-width:1500px) and (max-height:520px) {
+  #preset-panel { inset:calc(100% + 5px) auto auto 0; width:min(345px, 100vw - 212px); }
+  body:has(#preset-toggle:not([hidden])) .topbar .brand { font-size:16px; gap:4px; }
+  #practice-actions:has(#preset-toggle:not([hidden])) { gap:5px; inset-inline-start:calc(4vw + 105px); }
+  #practice-actions > button span {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  #practice-actions > button svg { width:17px; height:17px; }
+  #practice-actions > button { width:36px; padding:0; }
+}
+@media (orientation:landscape) and (max-width:600px) and (max-height:520px) {
+  body:has(#preset-toggle:not([hidden])) .greeting-corner { max-width:calc(100% - 145px); font-size:12px; }
+}
+@media (orientation:landscape) and (max-width:570px) and (max-height:520px) {
+  :is(#tempo, #speed) .actions :is(#play, #speed-play, #tempo-random, #speed-random, #speed-hold) { min-height:35px; font-size:13px; padding-inline:5px; }
+}
+/* Share one toolbar row on short phones to leave room for the full tempo plan. */
+@media (orientation:portrait) and (height <= 610px) {
+  body:has(#preset-toggle:not([hidden])) .stage:has(> :is(#tempo,#speed):not([hidden])) { padding-block:4px 56px; row-gap:4px; }
+  body[data-page] {
+    --compact-icon:min(40px,calc((100vw - 48px)/9));
+  }
+  body[data-page] .foot { bottom:8px; right:6px; }
+  body:has(#preset-toggle:not([hidden])):is([data-page="speed"],[data-page="tempo"]) #practice-actions { bottom:8px; inset-inline-start:6px; gap:4px; }
+  body:is([data-page="speed"],[data-page="tempo"]) #practice-actions button:is(#practice-toggle,#preset-toggle,#sheet-toggle),
+  body[data-page] .foot .dock :is(a[href],button) {
+    min-width:0; min-height:0; width:var(--compact-icon); height:var(--compact-icon); padding:0;
+  }
+  body:is([data-page="speed"],[data-page="tempo"]) #practice-actions > button span {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+  }
+  body[data-page] .foot .dock { gap:4px; }
+  body[data-page] .dock-sep { display:none; }
+}
+
+@media (max-height:610px) and (min-height:521px) and (min-width:701px) {
+  .stage:has(> :is(#tempo,#speed):not([hidden])) { padding-block:8px 63px; row-gap:6px; }
+}
+@media (max-height:540px) and (orientation:portrait), (max-width:340px) and (orientation:portrait) {
+  .stage:has(> :is(#tempo,#speed):not([hidden])) .topbar { row-gap:1px; }
+  .stage:has(> :is(#tempo,#speed):not([hidden])) .hello b { font-size:20px; }
+  .stage:has(> :is(#tempo,#speed):not([hidden])) .brand { font-size:16px; }
+  .stage:has(> :is(#tempo,#speed):not([hidden])) .greeting-corner { font-size:12px; }
+  .stage:has(> :is(#tempo,#speed):not([hidden])) #greeting-random { min-height:28px; }
+}
+
+/* Keep the practice controls and the score above the navigation dock. */
+#sheet-panel {
+  pointer-events:auto; position:absolute; inset:auto auto calc(100% + .65rem) 0;
+  width:min(30rem,100vw - 2rem); height:min(23rem,100dvh - 9rem);
+  max-height:calc(100dvh - 9rem); margin:0; overflow:hidden;
+  box-shadow:0 12px 42px #08081740;
+}
+@media (min-width:960px) and (min-height:521px) {
+  #sheet-panel { width:clamp(21rem,calc(50vw - 16.5rem),30rem); }
+}
+@media (max-width:360px), (min-width:701px) and (max-width:850px) {
+  #practice-actions #sheet-toggle span {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+  }
+}
+@media (orientation:landscape) and (max-width:1500px) and (max-height:520px) {
+  #sheet-panel {
+    inset:calc(100% + 5px) auto auto -100px; width:min(30rem,100vw - 110px);
+    height:calc(100dvh - 66px); max-height:calc(100dvh - 66px);
+  }
+}
